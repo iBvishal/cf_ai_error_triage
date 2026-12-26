@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error Triage</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f6821f'/><path d='M9 10h14M9 16h9M9 22h12' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>Error Triage</h1>
+          <p>Paste an error. It is fingerprinted, triaged, checked by a second model, and remembered.</p>
+        </div>
+      </div>
+      <div class="status">
+        <span id="mode" class="badge" hidden></span>
+        <span id="conn" class="conn" data-state="connecting">connecting</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat" aria-label="Chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="composer" class="composer">
+          <div class="samples" id="samples">
+            <span>Try:</span>
+          </div>
+          <div class="inputrow">
+            <textarea
+              id="input"
+              rows="3"
+              placeholder="Paste an error or stack trace, or ask about one you already sent…"
+              aria-label="Message"
+            ></textarea>
+            <button id="send" type="submit">Send</button>
+          </div>
+          <p class="hint">Enter to send · Shift+Enter for a new line</p>
+        </form>
+      </section>
+
+      <aside class="memory" aria-label="Session memory">
+        <div class="memory-head">
+          <h2>Session memory</h2>
+          <button id="reset" type="button" class="link">Clear</button>
+        </div>
+        <p class="memory-sub">Errors this session has seen, grouped by fingerprint. Stored in this session's Durable Object.</p>
+        <ul id="incidents" class="incidents"></ul>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
