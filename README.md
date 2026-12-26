@@ -2,6 +2,8 @@
 
 A chat assistant for triaging production errors, built on Cloudflare.
 
+**Try it live: https://cf-ai-error-triage.ibvishal.workers.dev**
+
 You paste an error or a stack trace. The app works out whether it has seen this bug before, and if not, one model writes a triage (severity, likely cause, proposed fix) and a second, different model reviews it before you see it. Everything it learns is remembered for the session, so the next time the same bug shows up, even from another host or after a deploy has moved the line numbers, it says so instead of starting again.
 
 It is a small version of something I run at work: an agent pipeline that fingerprints production errors, triages them and raises fix PRs, where one model does the work, another model gates each stage, and every step has a spending cap.
