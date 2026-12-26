@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-ai-error-triage",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // LLM: Workers AI
+  "ai": { "binding": "AI" },
+
+  // Memory / state: one SQLite-backed Durable Object per chat session
+  "durable_objects": {
+    "bindings": [{ "name": "TriageAgent", "class_name": "TriageAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TriageAgent"] }],
+
+  // Coordination: the triage pipeline runs as a Workflow
+  "workflows": [
+    { "name": "cf-ai-error-triage", "binding": "TRIAGE_WORKFLOW", "class_name": "TriageWorkflow" }
+  ],
+
+  // User input: static chat UI; /agents/* (WebSocket) goes to the Worker
+  "assets": { "directory": "./public", "run_worker_first": ["/agents/*"] },
+
+  "vars": {
+    // The model that drafts the triage and answers follow-up questions.
+    "TRIAGE_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    // A model from a different family reviews the draft before it is shown.
+    "GATE_MODEL": "@cf/openai/gpt-oss-20b",
+    // Hard cap on model calls for one pasted error.
+    "MAX_LLM_CALLS": "4",
+    // "workers-ai" or "mock" (rule-based stand-in; needs no Cloudflare login).
+    "LLM_MODE": "workers-ai"
+  }
+}
