@@ -1,0 +1,25 @@
+{
+  "name": "cf-ai-error-triage",
+  "version": "0.1.0",
+  "description": "Error triage assistant on Cloudflare: Workers AI, Workflows, Durable Objects and a chat UI.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:mock": "wrangler dev --local --var LLM_MODE:mock",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types --strict-vars false",
+    "postinstall": "wrangler types --strict-vars false",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "agents": "^0.38.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "private": true,
+  "type": "module"
+}
